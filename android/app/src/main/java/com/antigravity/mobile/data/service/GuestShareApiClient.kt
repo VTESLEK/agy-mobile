@@ -159,12 +159,14 @@ object DemoGuestShareStore {
         }
     }
 
-    fun syncPermission(cascadeId: String, permissionMode: String) = synchronized(lock) {
-        val cur = byCascade[cascadeId] ?: return
-        byCascade[cascadeId] = cur.copy(
-            permissionMode = permissionMode,
-            receivedAtMs = System.currentTimeMillis()
-        )
+    fun syncPermission(cascadeId: String, permissionMode: String) {
+        synchronized(lock) {
+            val cur = byCascade[cascadeId] ?: return
+            byCascade[cascadeId] = cur.copy(
+                permissionMode = permissionMode,
+                receivedAtMs = System.currentTimeMillis()
+            )
+        }
     }
 
     fun forceExpireForPreview(cascadeId: String): GuestShareState? = synchronized(lock) {
