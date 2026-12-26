@@ -1,5 +1,8 @@
 package com.antigravity.mobile.ui.screen
 
+import com.antigravity.mobile.ui.eta.LocalEtaGlassBackdrop
+import com.antigravity.mobile.ui.eta.etaCaptureGlassBackdrop
+import com.antigravity.mobile.ui.eta.rememberEtaGlassBackdrop
 import com.antigravity.mobile.ui.util.loc
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -2217,8 +2220,10 @@ fun ChatScreen(
                 commitSlidePickerState.containerSize = it.size
             }
     ) {
+    val etaGlassBackdrop = rememberEtaGlassBackdrop(colors.background)
     CompositionLocalProvider(
-        com.antigravity.mobile.ui.components.LocalTextInteractionCallbacks provides mainTextInteractionCallbacks
+        com.antigravity.mobile.ui.components.LocalTextInteractionCallbacks provides mainTextInteractionCallbacks,
+        LocalEtaGlassBackdrop provides etaGlassBackdrop
     ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -2235,6 +2240,7 @@ fun ChatScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .etaCaptureGlassBackdrop(etaGlassBackdrop)
                 .padding(padding)
                 .consumeWindowInsets(padding)
                 .imePadding()

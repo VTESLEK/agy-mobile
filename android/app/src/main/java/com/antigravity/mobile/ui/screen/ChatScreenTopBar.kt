@@ -236,14 +236,19 @@ import com.antigravity.mobile.ui.components.BranchOriginBanner
 import com.antigravity.mobile.ui.components.BranchForkDivider
 import com.antigravity.mobile.ui.components.DraftConflictBanner
 import com.antigravity.mobile.ui.components.SideQuestionInlineCardsSection
+import com.antigravity.mobile.ui.eta.EtaGlassBackButton
+import com.antigravity.mobile.ui.eta.EtaTopBarBackdrop
+import com.antigravity.mobile.ui.eta.LocalEtaGlassBackdrop
 import com.antigravity.mobile.ui.theme.EtaGlassCircleButton
-import com.antigravity.mobile.ui.theme.EtaTopBarScrim
 
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 internal fun ChatScreenUiHost.ChatScreenTopBar() {
-            Box(
+            val etaBackdrop = LocalEtaGlassBackdrop.current
+            EtaTopBarBackdrop(
+                backdrop = etaBackdrop,
+                backgroundColor = colors.background,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(
@@ -251,16 +256,11 @@ internal fun ChatScreenUiHost.ChatScreenTopBar() {
                         indication = null
                     ) { focusManager.clearFocus() }
             ) {
-                EtaTopBarScrim(
-                    backgroundColor = colors.background,
-                    height = 88.dp,
-                    modifier = Modifier.matchParentSize()
-                )
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .heightIn(min = 60.dp)
+                        .heightIn(min = 58.dp)
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -284,17 +284,12 @@ internal fun ChatScreenUiHost.ChatScreenTopBar() {
                             )
                         }
                     } else {
-                        EtaGlassCircleButton(
+                        EtaGlassBackButton(
                             onClick = handleBackNavigation,
+                            backdrop = etaBackdrop,
+                            contentDescription = "返回".loc,
                             modifier = Modifier.padding(end = 8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "返回".loc,
-                                tint = colors.textPrimary,
-                                modifier = Modifier.size(21.dp)
-                            )
-                        }
+                        )
                     }
 
                     Box(

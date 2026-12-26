@@ -186,13 +186,14 @@ dependencies {
     // Startup Baseline Profile installer (compiles src/main/baseline-prof.txt into dexopt profile)
     implementation("androidx.profileinstaller:profileinstaller:1.3.1")
 
-    // Miuix (Eta 1:1 UI design system — pinned 0.9.5-rc04)
-    val miuixVersion = "0.9.5-rc04"
+    // Miuix (Eta 1:1 UI design system — exact version matching Mangi-11/Eta)
+    val miuixVersion = "0.9.5-rc06"
     implementation("top.yukonga.miuix.kmp:miuix-ui-android:$miuixVersion")
     implementation("top.yukonga.miuix.kmp:miuix-preference-android:$miuixVersion")
     implementation("top.yukonga.miuix.kmp:miuix-icons-symbol-android:$miuixVersion")
     implementation("top.yukonga.miuix.kmp:miuix-material-android:$miuixVersion")
     implementation("top.yukonga.miuix.kmp:miuix-blur-android:$miuixVersion")
+    implementation("top.yukonga.miuix.kmp:miuix-glass-android:$miuixVersion")
     implementation("top.yukonga.miuix.kmp:miuix-squircle-android:$miuixVersion")
 
     // Jetpack Compose UI & Material 3

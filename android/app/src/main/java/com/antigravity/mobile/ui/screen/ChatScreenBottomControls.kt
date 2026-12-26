@@ -250,6 +250,15 @@ import com.antigravity.mobile.ui.components.BranchOriginBanner
 import com.antigravity.mobile.ui.components.BranchForkDivider
 import com.antigravity.mobile.ui.components.DraftConflictBanner
 import com.antigravity.mobile.ui.components.SideQuestionInlineCardsSection
+import com.antigravity.mobile.ui.eta.LocalEtaGlassBackdrop
+import top.yukonga.miuix.kmp.glass.glassPanel
+import top.yukonga.miuix.kmp.material.GlassDefaults
+import top.yukonga.miuix.kmp.material.GlassEdgeStrokes
+import top.yukonga.miuix.kmp.material.GlassMaterials
+import top.yukonga.miuix.kmp.material.GlassShadows
+import top.yukonga.miuix.kmp.material.GlassShape
+import top.yukonga.miuix.kmp.squircle.squircleBorder
+import top.yukonga.miuix.kmp.squircle.squircleSurface
 
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -506,14 +515,44 @@ internal fun ColumnScope.ChatScreenBottomControls(
                         }
                     )
             ) {
-            val etaComposerFill = if (colors.isDark) Color(0xEB242424) else Color(0xF5FFFFFF)
-            val etaComposerEdge = if (colors.isDark) Color.White.copy(alpha = 0.11f) else Color.Black.copy(alpha = 0.06f)
+            val etaBackdrop = LocalEtaGlassBackdrop.current
+            val etaInputShape = remember { GlassShape(24.dp) }
+            val etaFallbackBg = if (colors.isDark) Color(0xFF242424) else Color(0xFFF5F6F8)
+            val etaFallbackBorder = if (colors.isDark) Color.White.copy(alpha = 0.12f) else Color.Black.copy(alpha = 0.08f)
+            val etaContainerModifier = if (isFloatingCard) {
+                Modifier
+                    .fillMaxWidth()
+                    .glassPanel(
+                        backdrop = etaBackdrop,
+                        shape = etaInputShape,
+                        style = GlassDefaults.style(colors.isDark),
+                        material = GlassMaterials.puredThinGlass(colors.isDark),
+                        stroke = GlassEdgeStrokes.forTheme(
+                            isDark = colors.isDark,
+                            light = GlassEdgeStrokes.SmallLight,
+                            dark = GlassEdgeStrokes.SmallDark,
+                        ),
+                        shadow = GlassShadows.Regular,
+                        shading = false,
+                        fallback = Modifier
+                            .squircleSurface(
+                                color = etaFallbackBg,
+                                cornerRadius = 24.dp,
+                            )
+                            .squircleBorder(
+                                width = 0.5.dp,
+                                color = etaFallbackBorder,
+                                cornerRadius = 24.dp,
+                            ),
+                    )
+            } else {
+                Modifier.fillMaxWidth()
+            }
             Surface(
-                color = if (isFloatingCard) etaComposerFill else colors.surface,
-                shape = if (isFloatingCard) RoundedCornerShape(26.dp) else androidx.compose.ui.graphics.RectangleShape,
-                shadowElevation = if (isFloatingCard) 10.dp else 4.dp,
-                border = if (isFloatingCard) androidx.compose.foundation.BorderStroke(0.6.dp, etaComposerEdge) else null,
-                modifier = Modifier.fillMaxWidth()
+                color = if (isFloatingCard) Color.Transparent else colors.surface,
+                shape = if (isFloatingCard) RoundedCornerShape(24.dp) else androidx.compose.ui.graphics.RectangleShape,
+                shadowElevation = if (isFloatingCard) 0.dp else 4.dp,
+                modifier = etaContainerModifier
             ) {
                 Column(
                     modifier = Modifier

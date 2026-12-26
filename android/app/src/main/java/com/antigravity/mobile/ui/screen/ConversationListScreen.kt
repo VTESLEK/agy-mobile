@@ -1,5 +1,6 @@
 package com.antigravity.mobile.ui.screen
 
+import top.yukonga.miuix.kmp.icon.symbol.Settings
 import com.antigravity.mobile.ui.util.L10n
 import com.antigravity.mobile.ui.util.loc
 import androidx.compose.animation.AnimatedVisibility
@@ -881,29 +882,22 @@ fun ConversationListScreen(
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .shadow(
-                                    elevation = if (colors.isDark) 4.dp else 6.dp,
-                                    shape = CircleShape,
-                                    ambientColor = colors.cardShadow,
-                                    spotColor = colors.cardShadow
-                                )
-                                .clip(CircleShape)
-                                .background(if (colors.isDark) Color(0xCC242424) else Color(0xEBFFFFFF))
-                                .border(
-                                    0.6.dp,
-                                    if (colors.isDark) Color.White.copy(alpha = 0.12f) else Color.Black.copy(alpha = 0.06f),
-                                    CircleShape
-                                ),
-                            contentAlignment = Alignment.Center
+                        top.yukonga.miuix.kmp.glass.GlassIconButton(
+                            onClick = {
+                                dismissHomeDiscoveryTooltips()
+                                swipeCoordinator.closeAll()
+                                openSettings(false, null)
+                            },
+                            backdrop = null,
+                            modifier = Modifier.size(40.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Settings,
+                            top.yukonga.miuix.kmp.basic.Icon(
+                                painter = top.yukonga.miuix.kmp.symbol.rememberSymbolPainter(
+                                    top.yukonga.miuix.kmp.icon.MiuixIcons.Symbol.Settings
+                                ),
                                 contentDescription = "设置".loc,
-                                tint = colors.textPrimary,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(22.dp),
+                                tint = top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.onSurface
                             )
                         }
                         AppUpdateBadgeDot(
